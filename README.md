@@ -75,8 +75,13 @@ deletions and scheduled ones; the result view lists both counts.
 
 ## Install (only after review)
 
-This bundle is intentionally **not installed during development**. After the
-code and `TESTING.md` have been reviewed:
+From the plugin market, or from npm:
+
+```text
+dsh plugin add ami678-session-manager
+```
+
+For local development, link this directory instead:
 
 ```text
 plugin_manager install_bundle target=<absolute path to this directory>
@@ -86,7 +91,7 @@ Then refresh the Web GUI once so the Client half enters the page's module
 graph. Rollback:
 
 ```text
-plugin_manager remove_bundle @local/session-manager
+plugin_manager remove_bundle ami678-session-manager
 ```
 
 or disable the `session-manager` row in the Plugin Manager, then refresh.

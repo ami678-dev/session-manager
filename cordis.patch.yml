@@ -4,4 +4,4 @@
 # the archived-session delete entry, and the sound toggle.
 - insert:
     - id: session-manager
-      name: '@local/session-manager'
+      name: 'ami678-session-manager'

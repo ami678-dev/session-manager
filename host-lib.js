@@ -1,12 +1,12 @@
 /**
- * Pure Host-side helpers for @local/session-manager.
+ * Pure Host-side helpers for ami678-session-manager.
  *
  * Nothing in this module touches Cordis, the profile, or the real session
  * store: the safety rules for the irreversible delete route are unit-testable
  * without activating the plugin. `index.js` is the only file that performs
  * I/O, and it only calls these helpers after they have accepted an input.
  *
- * @module @local/session-manager/host-lib
+ * @module ami678-session-manager/host-lib
  */
 
 import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';

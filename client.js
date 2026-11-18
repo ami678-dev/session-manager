@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/session-manager',
+  id: 'ami678-session-manager',
   factory(require) {
     const React = require('react');
     const h = React.createElement;

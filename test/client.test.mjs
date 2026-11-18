@@ -67,7 +67,7 @@ await import('../client.js');
 
 test('the client module registers the expected package id', () => {
   assert.ok(loaded, 'client module did not call the browser module loader');
-  assert.equal(loaded.id, '@local/session-manager');
+  assert.equal(loaded.id, 'ami678-session-manager');
 });
 
 test('the factory exposes the documented service injection and apply seam', () => {

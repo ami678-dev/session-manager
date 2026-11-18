@@ -104,7 +104,7 @@ What the tests cover:
   - invalid JSON and a non-JSON content type are refused with 400/415
   - the Host plugin object survives an empty context
 - `client.js`
-  - the module registers `@local/session-manager`
+  - the module registers `ami678-session-manager`
   - the factory exposes `inject: ['slots', 'locale', 'remote', 'sessions']`
     and an `apply` function
   - `addNotice` coalesces only repeated pending-action notices, caps the stack
@@ -163,7 +163,7 @@ loading it.
 ### B2. Verify the Host row
 
 ```text
-cordis_inspect_query host Config.listConfigs name=@local/session-manager
+cordis_inspect_query host Config.listConfigs name=ami678-session-manager
 ```
 
 Expected: an entry `id: session-manager` with a schema status.
@@ -318,7 +318,7 @@ Visual/theme:
 ## Rollback
 
 ```text
-plugin_manager remove_bundle @local/session-manager
+plugin_manager remove_bundle ami678-session-manager
 ```
 
 If removal is not desired, disable the `session-manager` row in the Plugin

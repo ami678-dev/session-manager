@@ -1,5 +1,5 @@
 /**
- * Host half of @local/session-manager.
+ * Host half of ami678-session-manager.
  *
  * Responsibilities:
  * - Serve the archived-session list used by batch cleanup.
@@ -24,7 +24,7 @@
  * - `apply` never throws: a failure to register the route is logged and the
  *   plugin stays inert instead of failing the Loader entry.
  *
- * @module @local/session-manager
+ * @module ami678-session-manager
  */
 
 import { spawn } from 'node:child_process';
