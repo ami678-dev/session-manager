@@ -1,6 +1,6 @@
 {
   "name": "ami678-session-manager",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "module",
   "description": "Session alerts, safe deletion of archived sessions (optionally to the Recycle Bin), restart-scheduled cleanup, batch cleanup, and one-click leftover-file cleanup for the DeepSeek Harness Web GUI.",
   "repository": {
@@ -28,7 +28,7 @@
     "check": "node --check index.js && node --check host-lib.js && node --check client.js"
   },
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "dsh": ">=0.2.2-rc.1 <0.3.0 || >=0.3.0-rc.1 <0.4.0"
   },
   "dsh": {
     "bundle": {

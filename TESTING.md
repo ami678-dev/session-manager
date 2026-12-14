@@ -360,8 +360,10 @@ session, and only after the Host-side checks pass.
   `globalThis.__SESSION_MANAGER_TEST__ === true`; it exists so an automated
   browser can create a toast for a real session.
 - The delete route is reachable only through the page's authenticated
-  same-origin request (Host/Origin fence from `ctx.connection.requestRejection`).
-  A direct `curl` without the page's cookies/Origin is expected to be refused.
+  same-origin request: DSH >= 0.2.2-rc.2 admits it through the Web Server's
+  `auth: 'required'` default (Host/Origin fence plus a live peer), and older
+  hosts through `ctx.connection.requestRejection`. A direct `curl` without the
+  page's cookies/Origin is expected to be refused.
 - If the Host returns `unsupported-storage`, the session backend is not the
   JSONL backend this version targets; nothing is deleted.
 - The plugin assumes one Host owns the sessions root. Liveness is checked

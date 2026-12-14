@@ -286,6 +286,27 @@ test('the trust fence rejection is passed through untouched', async () => {
   assert.equal(response.body, undefined);
 });
 
+test('a host without connection.requestRejection leaves admission to the Web Server', async () => {
+  // DSH >= 0.2.2-rc.2 removed connection.requestRejection; the Web Server
+  // admits or refuses the request itself before dispatch. The handler must
+  // then run its own validation instead of answering 403 on its own.
+  for (const connection of [{}, undefined]) {
+    const { route } = makeRouteContext({
+      connection,
+      workspaceRegistry: {
+        archivedSessionIds: [],
+        list: () => [],
+        unarchiveSession: async () => {},
+        unpinSession: async () => {},
+      },
+    });
+    const response = makeResponse();
+    await route.handler(makeRequest(JSON.stringify({ sessionId: ID, confirm: true })), response);
+    assert.equal(response.statusCode, 409);
+    assert.equal(JSON.parse(response.body).code, 'not-archived');
+  }
+});
+
 test('the archived list route returns the registry ids and refuses other methods', async () => {
   const { routes } = makeRouteContext({
     workspaceRegistry: {

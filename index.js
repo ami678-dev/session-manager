@@ -11,9 +11,11 @@
  *   tasks, jobs, or any path outside the session log directory.
  *
  * Design notes (see TESTING.md and README.md):
- * - The delete route is registered on the bare `webServer`, so it must ask the
- *   composition's `connection` service for a rejection first, exactly like the
- *   shipped `@deepseek-ai/dsh-host-open-in-app` routes.
+ * - Routes are registered on the bare `webServer`. DSH >= 0.2.2-rc.2 admits
+ *   them through the Web Server's own `auth: 'required'` default (an optional
+ *   `peer` arrives as the handler's trailing argument); older hosts still need
+ *   the `connection.requestRejection` check, which this bundle keeps when the
+ *   method exists.
  * - `sessionPersistence` exposes no delete method. The log artifact paths are
  *   read from `stat()`/`list()`, then validated by `host-lib.js` before a
  *   single file is removed.
@@ -1035,12 +1037,19 @@ function logInfo(ctx, text) {
   }
 }
 
-/** Ask the composition's connection service before serving any route. */
+/**
+ * Ask the composition's connection service before serving any route.
+ *
+ * DSH 0.2.2-rc.2 removed `connection.requestRejection`; route admission moved
+ * into the Web Server itself, where every route defaults to `auth: 'required'`
+ * and is refused before the handler runs. When the old method is absent this
+ * returns `undefined` instead of rejecting, so the Web Server's own admission
+ * decides; on older hosts the explicit check stays authoritative.
+ */
 function rejectionStatus(ctx, request) {
   try {
-    return typeof ctx.connection?.requestRejection === 'function'
-      ? ctx.connection.requestRejection(request)
-      : 403;
+    if (typeof ctx.connection?.requestRejection !== 'function') return undefined;
+    return ctx.connection.requestRejection(request);
   } catch {
     return 403;
   }

@@ -130,9 +130,10 @@ Manager refuses to install it on an incompatible host.
 ## Safety and failure behaviour
 
 - The delete, archived-list, cleanup, and open-path routes are registered on
-  the bare `webServer` and every request is first checked by
-  `ctx.connection.requestRejection()` (same-origin / authenticated-cookie
-  fence), following the shipped `open-in-app` pattern.
+  the bare `webServer`. On DSH >= 0.2.2-rc.2 the Web Server's own
+  `auth: 'required'` admission (authenticated peer, same-origin source checks)
+  runs before the handler; on older hosts the bundle still asks
+  `ctx.connection.requestRejection()` first.
 - JSON body is capped at 16 KiB. A single delete takes `sessionId` (a
   `session-<uuid>`); a batch takes a deduped `sessionIds` array of at most 100
   entries. `confirm` must be `true` in both forms. A cleanup request takes at
